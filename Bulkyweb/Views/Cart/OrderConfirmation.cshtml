@@ -1,0 +1,14 @@
+﻿@model int 
+
+<div class="container row pt-4">
+    <div class="col-12 text-center">
+        <h1 class="text-primary text-center">Order Placed Successfully</h1>
+        Your Order Number is: @Model <br /><br />
+        <img src="~/images/checked.png" alt="Order Placed Successfully" style="width:100px;height:100px;" />
+    </div>
+    <div>
+        <br />
+        Your Order have Been Placed Successfully.
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Continue Shopping</a>
+    </div>
+</div>

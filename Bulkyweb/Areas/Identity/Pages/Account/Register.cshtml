@@ -1,0 +1,171 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+            <div class="card shadow-lg border-0 rounded-3">
+
+                <!-- Header -->
+                <div class="card-header bg-primary bg-gradient text-white text-center py-3 rounded-top">
+                    <h2 class="mb-0"><i class="bi bi-person-plus"></i> Create Account</h2>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Full Name -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Name" class="form-control" id="nameInput" placeholder="Full Name" />
+                            <label for="nameInput">Full Name</label>
+                            <span asp-validation-for="Input.Name" class="text-danger"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" type="email" class="form-control" id="emailInput" autocomplete="username" placeholder="name@example.com" />
+                            <label for="emailInput">Email</label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" type="password" class="form-control" id="passwordInput" autocomplete="new-password" placeholder="Password" />
+                            <label for="passwordInput">Password</label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.ConfirmPassword" type="password" class="form-control" id="confirmPasswordInput" autocomplete="new-password" placeholder="Confirm Password" />
+                            <label for="confirmPasswordInput">Confirm Password</label>
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="form-floating mb-3">
+                            <select asp-for="Input.Role" asp-items="@Model.Input.RoleList" class="form-select" id="roleSelect">
+                                <option value=""></option> <!-- Needed for floating label -->
+                            </select>
+                            <label for="roleSelect">Role</label>
+                            <span asp-validation-for="Input.Role" class="text-danger"></span>
+                        </div>
+
+                        <!-- Company (Conditional) -->
+
+
+                        <!-- Address -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.StreetAddress" class="form-control" id="streetInput" placeholder="Street Address" />
+                            <label for="streetInput">Street Address</label>
+                            <span asp-validation-for="Input.StreetAddress" class="text-danger"></span>
+                        </div>
+
+                        <!-- City & State -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Input.City" class="form-control" id="cityInput" placeholder="City" />
+                                    <label for="cityInput">City</label>
+                                    <span asp-validation-for="Input.City" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Input.State" class="form-control" id="stateInput" placeholder="State" />
+                                    <label for="stateInput">State</label>
+                                    <span asp-validation-for="Input.State" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Postal & Phone -->
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Input.PostalCode" class="form-control" id="postalInput" placeholder="Postal Code" />
+                                    <label for="postalInput">Postal Code</label>
+                                    <span asp-validation-for="Input.PostalCode" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="Input.PhoneNumber" type="tel" class="form-control" id="phoneInput" placeholder="Phone Number" />
+                                    <label for="phoneInput">Phone Number</label>
+                                    <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button id="registerSubmit" type="submit" class="btn btn-primary btn-lg w-100 shadow-sm mt-4">
+                            <i class="bi bi-person-plus"></i> Register
+                        </button>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="text-center my-3">
+                        <span class="text-muted">OR</span>
+                    </div>
+
+                    <!-- Login Button -->
+                    <div class="d-grid mb-3">
+                        <a asp-page="./Login" class="btn btn-outline-primary btn-lg w-100 shadow-sm">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </div>
+
+                    <!-- External Providers -->
+                    <div class="d-grid gap-2">
+                        @if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                        {
+                            <p class="text-muted small text-center">
+                                No external authentication services are configured.
+                                <a href="https://go.microsoft.com/fwlink/?LinkID=532715" target="_blank">Learn more</a>.
+                            </p>
+                        }
+                        else
+                        {
+                            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="btn btn-outline-dark w-100 mb-2" name="provider" value="@provider.Name">
+                                        <i class="bi bi-box-arrow-in-right"></i> Continue with @provider.DisplayName
+                                    </button>
+                                }
+                            </form>
+                        }
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer text-center py-3 bg-light">
+                    <small class="text-muted">
+                        Already have an account? <a asp-page="./Login">Login</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <style>
+        .form-floating > .form-control,
+        .form-floating > .form-select {
+            height: calc(3.5rem + 2px);
+            min-height: calc(3.5rem + 2px);
+        }
+
+        .form-floating > .form-select {
+            padding-top: 1.625rem;
+            padding-bottom: .625rem;
+        }
+    </style>
+}

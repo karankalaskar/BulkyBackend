@@ -1,0 +1,23 @@
+﻿@if (TempData["success"] != null || TempData["error"] != null)
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        $(function () {
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right"
+            };
+
+            @if (TempData["success"] != null)
+            {
+                    <text>toastr.success('@TempData.Peek("success")');</text>
+            }
+            @if (TempData["error"] != null)
+            {
+                    <text>toastr.error('@TempData.Peek("error")');</text>
+            }
+        });
+    </script>
+}
+

@@ -1,0 +1,13 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+*.log
+*.vsconfig
+.vscode/
+
+# Environment files
+*.env

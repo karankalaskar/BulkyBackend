@@ -1,0 +1,78 @@
+﻿@model ShoppingCart
+
+<form method="post">
+    <input hidden asp-for="ProductId" />
+    <div class="card shadow border-0 mt-4">
+        <div class="card-header bg-secondary bg-gradient text-light py-4 text-center">
+            <h3 class="text-uppercase">@Model.Product.Title</h3>
+            <p class="text-white-50 fw-semibold mb-0">by @Model.Product.Author</p>
+        </div>
+
+        <div class="card-body">
+            <!-- Back button -->
+            <div class="mb-4">
+                <a asp-action="Index" class="btn btn-outline-primary bg-gradient fw-semibold btn-sm text-uppercase">
+                    <small>Back to Home</small>
+                </a>
+            </div>
+
+            <div class="row">
+                <!-- Product Image -->
+                <div class="col-12 col-lg-3 text-center mb-3">
+                    <img src="@Model.Product.ImageUrl" class="rounded w-100" />
+                </div>
+
+                <!-- Product Details -->
+                <div class="col-12 col-lg-6">
+                    <div class="mb-2">
+                        <span class="badge bg-secondary">@Model.Product.Category.Name</span>
+                    </div>
+
+                    <h6 class="text-dark text-opacity-50">ISBN: @Model.Product.ISBN</h6>
+
+                    <h6 class="text-dark text-opacity-50 pb-2">
+                        List Price: <span class="text-decoration-line-through">@Model.Product.Price.ToString("c")</span>
+                    </h6>
+
+                    <!-- Price Table -->
+                    <div class="row text-center mb-3">
+                        <div class="col-3 bg-white border-bottom py-1 fw-semibold">Quantity</div>
+                        <div class="col-3 bg-white border-bottom py-1 fw-semibold">1-50</div>
+                        <div class="col-3 bg-white border-bottom py-1 fw-semibold">51-100</div>
+                        <div class="col-3 bg-white border-bottom py-1 fw-semibold">100+</div>
+                    </div>
+
+                    <div class="row text-center mb-3">
+                        <div class="col-3 bg-white text-warning fw-bold py-1">Price</div>
+                        <div class="col-3 bg-white text-warning fw-bold py-1">@Model.Product.Price50.ToString("c")</div>
+                        <div class="col-3 bg-white text-warning fw-bold py-1">@Model.Product.Price50.ToString("c")</div>
+                        <div class="col-3 bg-white text-warning fw-bold py-1">@Model.Product.Price100.ToString("c")</div>
+                    </div>
+
+                    <p class="text-secondary lh-sm mb-3">@Model.Product.Description</p>
+
+                    
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6 offset-md-0">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text bg-primary text-white fw-semibold border-0" style="width: 80px;">
+                                    Count
+                                </span>
+                                <input asp-for="Count" type="number" class="form-control text-center"
+                                       style="max-width: 120px;" value="1" min="1" step="1" />
+                            </div>
+
+                            <button type="submit" class="btn btn-primary bg-gradient text-uppercase fw-semibold w-100">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
